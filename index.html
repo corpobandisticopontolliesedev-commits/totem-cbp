@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Totem CBP — bozza</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
@@ -19,6 +20,10 @@
 
 *{margin:0;padding:0;box-sizing:border-box;}
 
+html{
+  /* 1rem = 16px su schermo 1920x1080; scala in proporzione su qualunque risoluzione/aspetto */
+  font-size:min(0.83333vw, 1.48148vh);
+}
 html,body{
   width:100%;height:100%;
   background:#000;
@@ -28,7 +33,8 @@ html,body{
 
 .tv{
   position:relative;
-  width:100vw;height:100vh;
+  width:100%;height:100%;
+  overflow:hidden;
   background:var(--ink);
   color:var(--cream);
 }
@@ -39,6 +45,7 @@ html,body{
   opacity:0;
   transition:opacity 800ms ease-in-out;
   pointer-events:none;
+  overflow:hidden;
 }
 .scene.active{opacity:1; pointer-events:auto;}
 
@@ -46,117 +53,117 @@ html,body{
 .contextbar{
   position:absolute;
   left:0; right:0; bottom:0;
-  height:104px;
+  height:6.5rem;
   display:flex; align-items:center; justify-content:space-between;
-  padding:0 48px;
+  padding:0 3rem;
   background:rgba(0,0,0,0.32);
-  font-size:15px;
+  font-size:0.9375rem;
   letter-spacing:.02em;
   color:var(--blue-light);
   z-index:10;
 }
 .contextbar .brand{
-  display:flex; align-items:center; gap:14px;
+  display:flex; align-items:center; gap:0.875rem;
 }
-.contextbar .brand img{height:68px; width:auto; display:block;}
+.contextbar .brand img{height:4.25rem; width:auto; display:block;}
 .contextbar .brand span{
   font-family:'Fraunces',serif;
   font-weight:500;
-  font-size:18px;
+  font-size:1.125rem;
   color:var(--cream);
 }
 .contextbar .clock{font-variant-numeric:tabular-nums;}
 
 /* ---- SCENE: impegni ---- */
-.s-impegni{padding:110px 100px 166px;}
+.s-impegni{padding:6.875rem 6.25rem 10.375rem;}
 
-.s-prossimo{padding:110px 100px 166px;}
+.s-prossimo{padding:6.875rem 6.25rem 10.375rem;}
 .s-prossimo .eyebrow{
-  font-size:16px; letter-spacing:.03em; text-transform:uppercase;
-  color:var(--red); margin-bottom:20px; font-weight:600;
+  font-size:1rem; letter-spacing:.03em; text-transform:uppercase;
+  color:var(--red); margin-bottom:1.25rem; font-weight:600;
 }
 .s-prossimo h2{
-  font-family:'Fraunces',serif; font-weight:500; font-size:46px;
-  margin-bottom:22px; color:var(--cream); line-height:1.2;
+  font-family:'Fraunces',serif; font-weight:500; font-size:2.875rem;
+  margin-bottom:1.375rem; color:var(--cream); line-height:1.2;
 }
 .s-prossimo .quando{
-  font-size:22px; color:var(--blue-light); margin-bottom:8px;
+  font-size:1.375rem; color:var(--blue-light); margin-bottom:0.5rem;
 }
 .s-prossimo .luogo{
-  font-size:18px; color:rgba(245,243,238,0.75); margin-bottom:26px;
+  font-size:1.125rem; color:rgba(245,243,238,0.75); margin-bottom:1.625rem;
 }
 .s-prossimo .descrizione{
-  font-size:19px; line-height:1.6; color:rgba(245,243,238,0.9);
-  max-width:900px; white-space:pre-line;
+  font-size:1.1875rem; line-height:1.6; color:rgba(245,243,238,0.9);
+  max-width:56.25rem; white-space:pre-line;
 }
 .s-impegni h2{
   font-family:'Fraunces',serif;
   font-weight:500;
-  font-size:44px;
-  margin-bottom:56px;
+  font-size:2.75rem;
+  margin-bottom:3.5rem;
   color:var(--cream);
-  border-left:5px solid var(--red);
-  padding-left:20px;
+  border-left:0.3125rem solid var(--red);
+  padding-left:1.25rem;
 }
 .impegno{
-  display:flex; align-items:baseline; gap:36px;
-  padding:22px 0;
+  display:flex; align-items:baseline; gap:2.25rem;
+  padding:1.375rem 0;
   border-bottom:1px solid rgba(245,243,238,0.14);
 }
 .impegno .data{
   font-family:'Fraunces',serif;
   font-weight:600;
-  font-size:40px;
+  font-size:2.5rem;
   color:var(--red);
-  width:150px;
+  width:9.375rem;
   flex-shrink:0;
 }
-.impegno .dettaglio .titolo{font-size:26px;font-weight:500;}
-.impegno .dettaglio .ora{font-size:17px;opacity:.65; margin-top:4px;}
+.impegno .dettaglio .titolo{font-size:1.625rem;font-weight:500;}
+.impegno .dettaglio .ora{font-size:1.0625rem;opacity:.65; margin-top:0.25rem;}
 
 /* ---- SCENE: avviso ---- */
 .s-avviso{
   display:flex; align-items:center; justify-content:center;
   background: linear-gradient(160deg, var(--red-dark) 0%, var(--red) 100%);
-  padding:0 140px;
+  padding:0 8.75rem;
 }
-.s-avviso .wrap{max-width:1100px;}
+.s-avviso .wrap{max-width:68.75rem;}
 .s-avviso .eyebrow{
-  font-size:16px; letter-spacing:.03em; color:rgba(245,243,238,0.85); margin-bottom:22px;
+  font-size:1rem; letter-spacing:.03em; color:rgba(245,243,238,0.85); margin-bottom:1.375rem;
   text-transform:uppercase;
 }
 .s-avviso p{
   font-family:'Fraunces',serif;
   font-weight:500;
-  font-size:52px;
+  font-size:3.25rem;
   line-height:1.28;
 }
 
 /* ---- SCENE: compleanni ---- */
-.s-compleanni{padding:110px 100px 166px;}
+.s-compleanni{padding:6.875rem 6.25rem 10.375rem;}
 .s-compleanni h2{
-  font-family:'Fraunces',serif; font-weight:500; font-size:44px; margin-bottom:56px; color:var(--cream);
-  border-left:5px solid var(--blue); padding-left:20px;
+  font-family:'Fraunces',serif; font-weight:500; font-size:2.75rem; margin-bottom:3.5rem; color:var(--cream);
+  border-left:0.3125rem solid var(--blue); padding-left:1.25rem;
 }
 .persona{
   display:flex; align-items:center; justify-content:space-between;
-  padding:20px 0;
+  padding:1.25rem 0;
   border-bottom:1px solid rgba(245,243,238,0.14);
-  font-size:30px;
+  font-size:1.875rem;
 }
 .persona .nome{font-family:'Fraunces',serif; font-weight:500;}
-.persona .quando{font-size:18px; color:var(--blue-light); }
+.persona .quando{font-size:1.125rem; color:var(--blue-light); }
 .persona.oggi .nome{color:var(--red);}
 .persona.oggi .quando{
   background:var(--red); color:var(--cream);
-  padding:6px 16px; border-radius:2px; font-weight:600;
+  padding:0.375rem 1rem; border-radius:0.125rem; font-weight:600;
 }
 
 /* ---- SCENE: foto ---- */
 .s-foto{padding:0;}
 .s-foto img.bg{
   position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; filter:blur(50px) brightness(.55) saturate(1.15);
+  object-fit:cover; filter:blur(3.125rem) brightness(.55) saturate(1.15);
   transform:scale(1.15);
 }
 .s-foto img.fg{
@@ -164,27 +171,27 @@ html,body{
   object-fit:contain;
 }
 .s-foto .caption{
-  position:absolute; left:48px; bottom:132px;
-  max-width:640px;
-  font-family:'Fraunces',serif; font-size:26px; font-weight:500;
+  position:absolute; left:3rem; bottom:8.25rem;
+  max-width:40rem;
+  font-family:'Fraunces',serif; font-size:1.625rem; font-weight:500;
   background:rgba(27,39,64,0.6);
-  padding:14px 20px;
-  border-left:4px solid var(--red);
+  padding:0.875rem 1.25rem;
+  border-left:0.25rem solid var(--red);
   z-index:2;
 }
 
 /* ---- demo controls (non fanno parte del totem reale) ---- */
 .demo{
-  position:absolute; top:22px; right:28px; z-index:50;
-  display:flex; gap:8px;
+  position:absolute; top:1.375rem; right:1.75rem; z-index:50;
+  display:flex; gap:0.5rem;
 }
 .demo button{
   font-family:'IBM Plex Sans',sans-serif;
-  font-size:13px;
+  font-size:0.8125rem;
   background:rgba(0,0,0,0.35);
   color:var(--cream);
   border:1px solid rgba(245,243,238,0.35);
-  padding:8px 14px;
+  padding:0.5rem 0.875rem;
   cursor:pointer;
 }
 .demo button.on{background:var(--red); color:var(--cream); border-color:var(--red); font-weight:600;}
@@ -230,6 +237,7 @@ let fotoCursor = 0;
 let cicliCompletati = 0;
 let idx = 0;
 let timerId = null;
+let firmaScene = '';   // impronta del contenuto: evita di riavviare la rotazione se nulla è cambiato
 
 const scenesEl = document.getElementById('scenes');
 const ctxLabel = document.getElementById('ctx-label');
@@ -250,9 +258,9 @@ async function caricaDati() {
     controllaErrore('fotoconfig', fotoconfig);
     stato.fotoconfig = fotoconfig;
 
-    const impegniGiorniAvanti = Number(fotoconfig.impegni_giorni_avanti) || 30;
-    const compleanniGiorniPrima = Number(fotoconfig.compleanni_giorni_prima) || 3;
-    const compleanniGiorniDopo = Number(fotoconfig.compleanni_giorni_dopo) || 14;
+    const impegniGiorniAvanti = numOr(fotoconfig.impegni_giorni_avanti, 30);
+    const compleanniGiorniPrima = numOr(fotoconfig.compleanni_giorni_prima, 3);
+    const compleanniGiorniDopo = numOr(fotoconfig.compleanni_giorni_dopo, 14);
 
     const [fasce, avvisi, impegni, compleanni] = await Promise.all([
       fetchJSON('fasce'),
@@ -278,15 +286,43 @@ async function caricaDati() {
     costruisciScene();
 
     // le foto arrivano dopo (endpoint più lento), la rotazione parte comunque con quello che c'è già
-    const foto = await fetchJSON('foto', { n: N_FOTO });
+    const foto = await fetchJSON('foto', parametriFoto());
     controllaErrore('foto', foto);
     stato.foto = foto;
     costruisciScene();
   } catch (err) {
     scenesEl.innerHTML = `<div class="scene active s-avviso" style="background:var(--ink);">
       <div class="wrap"><div class="eyebrow">Errore di caricamento</div>
-      <p style="font-size:28px;">${err}</p></div></div>`;
+      <p style="font-size:1.75rem;">${err}</p></div></div>`;
   }
+}
+
+/** Numero da configurazione: accetta anche 0, usa il default solo se vuoto/non valido. */
+function numOr(v, def) {
+  if (v === '' || v === null || v === undefined) return def;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : def;
+}
+
+function confVero(v, def) {
+  if (v === '' || v === null || v === undefined) return def;
+  return String(v).toUpperCase() === 'TRUE';
+}
+
+function pulisciNome(n) {
+  return String(n || '').replace(/^🎂\s*/, '').replace(/^compleanno\s+di\s+/i, '').trim();
+}
+
+/** Parametri per l'endpoint foto: se attivo mostra_foto_compleannante (e la fascia mostra i
+ *  compleanni) passa i nomi dei compleannanti, così il backend dà priorità alle loro foto. */
+function parametriFoto(extra) {
+  const p = { n: N_FOTO, ...(extra || {}) };
+  const attivo = confVero(stato.fotoconfig.mostra_foto_compleannante, false);
+  if (attivo && fasciaSelezionata && fasciaSelezionata.moduli.compleanni && stato.compleanni.length) {
+    const nomi = [...new Set(stato.compleanni.map(c => pulisciNome(c.nome)).filter(Boolean))];
+    if (nomi.length) p.compleannanti = nomi.join(',');
+  }
+  return p;
 }
 
 /** Le risposte con errore arrivano come {error:"..."} invece che come array/oggetto dati —
@@ -416,6 +452,13 @@ function costruisciScene() {
   // con le foto qui sotto funziona automaticamente con qualunque sezione presente.
 
   ctxLabel.textContent = fasciaSelezionata.etichetta;
+
+  // se contenuti e fascia sono invariati non riavvio la rotazione (il refresh dati ogni 5 min
+  // altrimenti la farebbe ripartire dalla prima scena)
+  const firma = JSON.stringify([fasciaSelezionata.etichetta, sezioni, !!(m.foto && stato.foto.length)]);
+  if (firma === firmaScene && sceneList.length) return;
+  firmaScene = firma;
+
   idx = 0;
   fotoCursor = 0;
   cicliCompletati = 0;
@@ -475,7 +518,7 @@ function renderScene(scene) {
     return `<div class="scene s-impegni"><h2>${scene.title}</h2>` +
       scene.items.map(it => `
         <div class="impegno">
-          <div class="data">${it.d}<br><span style="font-size:16px;letter-spacing:.05em;">${it.m}</span></div>
+          <div class="data">${it.d}<br><span style="font-size:1rem;letter-spacing:.05em;">${it.m}</span></div>
           <div class="dettaglio">
             <div class="titolo">${it.titolo}</div>
             <div class="ora">${it.ora}</div>
@@ -500,12 +543,12 @@ function renderScene(scene) {
     return `<div class="scene s-foto">
       <img class="bg" src="${scene.src}" alt="">
       <img class="fg" src="${scene.src}" alt="">
-      <div class="caption">${scene.caption}</div>
+      ${scene.caption && confVero(stato.fotoconfig.mostra_overlay_anno_cartella, true) ? `<div class="caption">${scene.caption}</div>` : ''}
     </div>`;
   }
   if (scene.type === 'vuoto') {
     return `<div class="scene s-avviso" style="background:var(--ink);">
-      <div class="wrap"><p style="font-size:32px;">Nessun contenuto per questa fascia al momento.</p></div>
+      <div class="wrap"><p style="font-size:2rem;">Nessun contenuto per questa fascia al momento.</p></div>
     </div>`;
   }
   return '';
@@ -525,7 +568,7 @@ function showScene(i) {
 function durataScena(scena) {
   if (!scena) return SECONDI_PER_SCENA_DEFAULT * 1000;
   const chiave = 'durata_' + scena.type + '_secondi';
-  const valore = Number(stato.fotoconfig[chiave]);
+  const valore = numOr(stato.fotoconfig[chiave], NaN);
   const secondi = Number.isFinite(valore) && valore > 0
     ? valore
     : (DURATE_DEFAULT_SECONDI[scena.type] || SECONDI_PER_SCENA_DEFAULT);
@@ -538,7 +581,7 @@ function nextScene() {
   if (idx >= sceneList.length) {
     idx = 0;
     cicliCompletati++;
-    const sogliaCicli = Number(stato.fotoconfig.cicli_rotazione_per_refresh_foto) || 3;
+    const sogliaCicli = Math.max(1, numOr(stato.fotoconfig.cicli_rotazione_per_refresh_foto, 3));
     if (cicliCompletati >= sogliaCicli) {
       cicliCompletati = 0;
       rinnovaFoto(); // non bloccante: il giro in corso usa ancora il pool attuale
@@ -553,7 +596,7 @@ function nextScene() {
  *  restituirebbe il risultato già in cache, vanificando il rinnovo. */
 async function rinnovaFoto() {
   try {
-    const foto = await fetchJSON('foto', { n: N_FOTO, refresh: 1 });
+    const foto = await fetchJSON('foto', parametriFoto({ refresh: 1 }));
     controllaErrore('foto', foto);
     stato.foto = foto;
   } catch (err) {
