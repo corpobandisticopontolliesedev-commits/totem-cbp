@@ -271,6 +271,7 @@ main{padding:44px 56px; max-width:1040px;}
           <div class="field">
             <label>% Foto Recenti</label>
             <input type="number" name="percentuale_recenti" min="0" max="100">
+            <small style="color: var(--ink-soft); font-size: 12px;">Il resto viene preso dalle foto storiche.</small>
           </div>
           <div class="field">
             <label>Mesi da considerare "recenti"</label>
@@ -283,7 +284,11 @@ main{padding:44px 56px; max-width:1040px;}
           </div>
           <div class="field">
             <label>Minuti refresh cache foto</label>
-            <input type="number" name="minuti_refresh_foto" min="5" max="360">
+            <input type="number" name="minuti_refresh_foto" min="1" max="360">
+          </div>
+          <div class="field">
+            <label>Giri di rotazione prima di rinnovare le foto</label>
+            <input type="number" name="cicli_rotazione_per_refresh_foto" min="1" max="50">
           </div>
         </div>
 
@@ -293,20 +298,31 @@ main{padding:44px 56px; max-width:1040px;}
             Attiva visualizzazione prioritaria foto del compleannante (Richiede sistema di riconoscimento attivo)
           </label>
         </div>
+        <div class="row2" style="margin-bottom: 24px;">
+          <div class="field">
+            <label>% foto dedicate ai compleannanti</label>
+            <input type="number" name="peso_compleannanti" min="0" max="100">
+          </div>
+          <div class="field">
+            <label>Max foto per compleannante</label>
+            <input type="number" name="foto_per_compleannante" min="1" max="20">
+          </div>
+        </div>
 
         <h3 style="margin-bottom: 24px; color: var(--blue-dark); border-top: 1px solid var(--line); padding-top: 24px;">Durate Scene (secondi)</h3>
         <div class="row2" style="margin-bottom: 24px;">
-          <div class="field"><label>Impegni</label><input type="number" name="durata_impegni_secondi"></div>
-          <div class="field"><label>Compleanni</label><input type="number" name="durata_compleanni_secondi"></div>
-          <div class="field"><label>Avvisi</label><input type="number" name="durata_avviso_secondi"></div>
-          <div class="field"><label>Foto</label><input type="number" name="durata_foto_secondi"></div>
+          <div class="field"><label>Impegni</label><input type="number" name="durata_impegni_secondi" min="2" max="120"></div>
+          <div class="field"><label>Compleanni</label><input type="number" name="durata_compleanni_secondi" min="2" max="120"></div>
+          <div class="field"><label>Avvisi</label><input type="number" name="durata_avviso_secondi" min="2" max="120"></div>
+          <div class="field"><label>Foto</label><input type="number" name="durata_foto_secondi" min="2" max="120"></div>
+          <div class="field"><label>Prossimo impegno</label><input type="number" name="durata_prossimo_impegno_secondi" min="2" max="120"></div>
         </div>
 
         <h3 style="margin-bottom: 24px; color: var(--blue-dark); border-top: 1px solid var(--line); padding-top: 24px;">Finestre Calendario</h3>
         <div class="row2" style="margin-bottom: 24px;">
-          <div class="field"><label>Impegni: giorni avanti</label><input type="number" name="impegni_giorni_avanti"></div>
-          <div class="field"><label>Compleanni: giorni prima</label><input type="number" name="compleanni_giorni_prima"></div>
-          <div class="field"><label>Compleanni: giorni dopo</label><input type="number" name="compleanni_giorni_dopo"></div>
+          <div class="field"><label>Impegni: giorni avanti</label><input type="number" name="impegni_giorni_avanti" min="0" max="365"></div>
+          <div class="field"><label>Compleanni: giorni prima</label><input type="number" name="compleanni_giorni_prima" min="0" max="60"></div>
+          <div class="field"><label>Compleanni: giorni dopo</label><input type="number" name="compleanni_giorni_dopo" min="0" max="365"></div>
         </div>
 
         <div style="display: flex; gap: 12px; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 24px;">
@@ -561,6 +577,11 @@ async function caricaImpostazioni() {
     }
 
     const form = document.getElementById('form-impostazioni');
+    // valori predefiniti per parametri non ancora presenti nel foglio
+    const predefiniti = { riconoscimento_mesi_indietro: 24, cicli_rotazione_per_refresh_foto: 3, durata_prossimo_impegno_secondi: 8 };
+    for (const [k, v] of Object.entries(predefiniti)) {
+      if (data[k] === undefined || data[k] === '') data[k] = v;
+    }
     for (const [key, value] of Object.entries(data)) {
       const input = form.querySelector(`[name="${key}"]`);
       if (input) {
@@ -587,15 +608,28 @@ document.getElementById('form-impostazioni').addEventListener('submit', async (e
   btnText.textContent = 'Salvataggio in corso...';
   spinner.style.display = 'inline-block';
 
-  const formData = new FormData(e.target);
   const impostazioni = {};
-  
-  for (let [key, value] of formData.entries()) {
-    if (key === 'mostra_foto_compleannante') {
-      impostazioni[key] = value === 'on' ? 'TRUE' : 'FALSE';
-    } else {
-      impostazioni[key] = Number(value) || value;
+  let errore = null;
+  e.target.querySelectorAll('input[name]').forEach(inp => {
+    if (inp.type === 'checkbox') {
+      impostazioni[inp.name] = inp.checked ? 'TRUE' : 'FALSE';
+      return;
     }
+    const v = inp.value.trim();
+    if (v === '') return; // campo vuoto: non modifica il parametro
+    const num = Number(v);
+    if (!Number.isFinite(num) || (inp.min !== '' && num < Number(inp.min)) || (inp.max !== '' && num > Number(inp.max))) {
+      errore = errore || `Valore non valido per "${inp.closest('.field').querySelector('label').textContent.trim()}" (consentito ${inp.min}–${inp.max}).`;
+      return;
+    }
+    impostazioni[inp.name] = num;
+  });
+  if (errore) {
+    alert(errore);
+    btnText.textContent = 'Salva Configurazione';
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    return;
   }
 
   try {
